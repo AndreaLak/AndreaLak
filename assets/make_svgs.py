@@ -57,6 +57,7 @@ def header():
     b += t(0, 240, "I build AI systems that do real work: voice agents, MCP servers,", SOFT, 15, delay=1.7)
     b += t(0, 264, "LLM pipelines and local-first tools.", SOFT, 15, delay=1.7)
     b += prompt(320, "ls projects/", 2.0)
+    b += f'<rect y="335" width="{W - 56}" height="1" fill="{LINE}"/>'
     return svg(336, b, top=24, round_edge="top", label="Andrea Lacchè, AI Engineer. Agents, MCP servers and local-first AI tools.")
 
 
@@ -77,7 +78,7 @@ def row(name, desc, state, delay):
         b += t(732, 45, "building", AMBER, 13)
     else:
         b += t(732, 45, "queued", DIM, 13)
-    b += '</g>'
+    b += f'</g><rect y="79" width="{W - 56}" height="1" fill="{LINE}"/>'
     return svg(80, b, f"{name} — {' '.join(desc)}")
 
 
@@ -104,5 +105,5 @@ def files():
 
 if __name__ == "__main__":
     for name, content in files().items():
-        (OUT / name.replace(".svg", "-t2.svg")).write_text(content)
+        (OUT / name.replace(".svg", "-t3.svg")).write_text(content)
     print("wrote", len(files()), "files")
