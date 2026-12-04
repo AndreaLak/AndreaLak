@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="80" viewBox="0 0 840 80" role="img" aria-label="work/ — MCP servers for Google Ads and Meta, and an analysis platform"><style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.f{opacity:0;animation:in .25s ease-out forwards}
+.fill{transform:scaleX(0);transform-box:fill-box;animation:fill .9s ease-out forwards}
+.scan{animation:scan 1.6s ease-in-out infinite}
+.cur{animation:blink 1s steps(1) infinite}
+@keyframes in{to{opacity:1}}
+@keyframes fill{to{transform:scaleX(1)}}
+@keyframes scan{from{transform:translateX(-40px)}to{transform:translateX(100px)}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.f,.fill{animation:none;opacity:1;transform:none}.scan,.cur{animation:none}}
+</style><rect width="840" height="80" fill="#0d1117"/><g transform="translate(24,0)"><g class="f" style="animation-delay:3.1s"><text x="0" y="46" fill="#c9d1d9" font-size="17" font-weight="700">work/</text><text x="190" y="32" fill="#8d96a0" font-size="13" font-weight="400">MCP servers for Google Ads and Meta,</text><text x="190" y="52" fill="#8d96a0" font-size="13" font-weight="400">and an analysis platform</text><rect x="620" y="36" width="90" height="8" rx="4" fill="#21262d"/><text x="732" y="45" fill="#8d96a0" font-size="13" font-weight="400">queued</text></g><rect y="79" width="792" height="1" fill="#21262d"/></g></svg>
