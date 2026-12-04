@@ -5,8 +5,12 @@ from xml.sax.saxutils import escape
 OUT = Path(__file__).parent
 W = 840
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
-BG, LINE, TEXT, DIM, SOFT, GREEN, OK, AMBER = (
-    "#0d1117", "#21262d", "#e6edf3", "#8d96a0", "#c9d1d9", "#7ee787", "#3fb950", "#d29922")
+# Transparent backgrounds, so the images blend into GitHub's README box; one palette per GitHub theme.
+PALETTES = {
+    "dark": ("#30363d", "#e6edf3", "#8d96a0", "#c9d1d9", "#7ee787", "#3fb950", "#d29922"),
+    "light": ("#d0d7de", "#1f2328", "#59636e", "#31363c", "#1a7f37", "#1a7f37", "#9a6700"),
+}
+LINE, TEXT, DIM, SOFT, GREEN, OK, AMBER = PALETTES["dark"]
 
 STYLE = f"""<style>
 text{{font-family:{FONT}}}
@@ -26,12 +30,12 @@ def svg(h, body, label, top=0):
     h += top
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" '
             f'role="img" aria-label="{escape(label)}">{STYLE}'
-            f'<rect width="{W}" height="{h}" fill="{BG}"/><g transform="translate(24,{top})">{body}</g></svg>')
+            f'<g transform="translate(0,{top})">{body}</g></svg>')
 
 
-def t(x, y, s, fill=TEXT, size=14, weight=400, delay=None):
+def t(x, y, s, fill=None, size=14, weight=400, delay=None):
     cls = f' class="f" style="animation-delay:{delay}s"' if delay is not None else ""
-    return f'<text x="{x}" y="{y}" fill="{fill}" font-size="{size}" font-weight="{weight}"{cls}>{s}</text>'
+    return f'<text x="{x}" y="{y}" fill="{fill or TEXT}" font-size="{size}" font-weight="{weight}"{cls}>{s}</text>'
 
 
 def prompt(y, cmd, delay):
@@ -51,7 +55,7 @@ def header():
     b += t(0, 240, "I build AI systems that do real work: voice agents, MCP servers,", SOFT, 15, delay=1.7)
     b += t(0, 264, "LLM pipelines and local-first tools.", SOFT, 15, delay=1.7)
     b += prompt(320, "ls projects/", 2.0)
-    b += f'<rect y="339" width="{W - 48}" height="1" fill="{LINE}"/>'
+    b += f'<rect y="339" width="{W}" height="1" fill="{LINE}"/>'
     return svg(340, b, top=20, label="Andrea Lacchè, AI Engineer. Agents, MCP servers and local-first AI tools.")
 
 
@@ -72,7 +76,7 @@ def row(name, desc, state, delay):
         b += t(732, 45, "building", AMBER, 13)
     else:
         b += t(732, 45, "queued", DIM, 13)
-    b += f'</g><rect y="79" width="{W - 48}" height="1" fill="{LINE}"/>'
+    b += f'</g><rect y="79" width="{W}" height="1" fill="{LINE}"/>'
     return svg(80, b, f"{name} — {' '.join(desc)}")
 
 
@@ -86,16 +90,20 @@ def footer():
     return svg(150, b, "Stack: TypeScript, Python, Swift, Next.js, Supabase, Vercel, Anthropic, OpenAI, Gemini, MCP, Whisper, Claude Code. Open LinkedIn.")
 
 
-FILES = {
+def files():
+    return {
     "header.svg": header(),
     "row-pepitune.svg": row("pepitune/", ["AI that organises a whole Spotify library", "by genre, language and mood"], "live", 2.2),
     "row-voice-pill.svg": row("voice-pill/", ["Free, private dictation for Mac and Windows"], "live", 2.5),
     "row-agentic-os.svg": row("agentic-os/", ["A local-first cockpit over Claude Code,", "with a voice agent"], "building", 2.8),
     "row-work.svg": row("work/", ["MCP servers for Google Ads and Meta,", "and an analysis platform"], "queued", 3.1),
     "footer.svg": footer(),
-}
+    }
+
 
 if __name__ == "__main__":
-    for name, content in FILES.items():
-        (OUT / name).write_text(content)
-    print("wrote", ", ".join(FILES))
+    for theme, palette in PALETTES.items():
+        LINE, TEXT, DIM, SOFT, GREEN, OK, AMBER = palette
+        for name, content in files().items():
+            (OUT / name.replace(".svg", f"-{theme}.svg")).write_text(content)
+    print("wrote dark and light sets")
