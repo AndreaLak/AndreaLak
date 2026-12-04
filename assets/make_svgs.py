@@ -5,12 +5,10 @@ from xml.sax.saxutils import escape
 OUT = Path(__file__).parent
 W = 840
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
-# Transparent backgrounds, so the images blend into GitHub's README box; one palette per GitHub theme.
-PALETTES = {
-    "dark": ("#30363d", "#e6edf3", "#8d96a0", "#c9d1d9", "#7ee787", "#3fb950", "#d29922"),
-    "light": ("#d0d7de", "#1f2328", "#59636e", "#31363c", "#1a7f37", "#1a7f37", "#9a6700"),
-}
-LINE, TEXT, DIM, SOFT, GREEN, OK, AMBER = PALETTES["dark"]
+# One dark palette: GitHub picks light/dark images by OS setting, not by its own theme, so a single
+# solid terminal panel is the only version readable for every visitor.
+BG, LINE, TEXT, DIM, SOFT, GREEN, OK, AMBER = (
+    "#0d1117", "#30363d", "#e6edf3", "#8d96a0", "#c9d1d9", "#7ee787", "#3fb950", "#d29922")
 
 STYLE = f"""<style>
 text{{font-family:{FONT}}}
@@ -30,7 +28,8 @@ def svg(h, body, label, top=0):
     h += top
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" '
             f'role="img" aria-label="{escape(label)}">{STYLE}'
-            f'<g transform="translate(0,{top})">{body}</g></svg>')
+            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
+            f'<g transform="translate(28,{top})">{body}</g></svg>')
 
 
 def t(x, y, s, fill=None, size=14, weight=400, delay=None):
@@ -55,8 +54,7 @@ def header():
     b += t(0, 240, "I build AI systems that do real work: voice agents, MCP servers,", SOFT, 15, delay=1.7)
     b += t(0, 264, "LLM pipelines and local-first tools.", SOFT, 15, delay=1.7)
     b += prompt(320, "ls projects/", 2.0)
-    b += f'<rect y="339" width="{W}" height="1" fill="{LINE}"/>'
-    return svg(340, b, top=20, label="Andrea Lacchè, AI Engineer. Agents, MCP servers and local-first AI tools.")
+    return svg(336, b, top=24, label="Andrea Lacchè, AI Engineer. Agents, MCP servers and local-first AI tools.")
 
 
 def row(name, desc, state, delay):
@@ -76,7 +74,7 @@ def row(name, desc, state, delay):
         b += t(732, 45, "building", AMBER, 13)
     else:
         b += t(732, 45, "queued", DIM, 13)
-    b += f'</g><rect y="79" width="{W}" height="1" fill="{LINE}"/>'
+    b += '</g>'
     return svg(80, b, f"{name} — {' '.join(desc)}")
 
 
@@ -87,7 +85,7 @@ def footer():
     b += t(0, 132, f'<tspan fill="{GREEN}">$</tspan> <tspan fill="{DIM}">open</tspan> '
                    f'<tspan fill="{GREEN}" text-decoration="underline">linkedin</tspan>', delay=3.7)
     b += f'<rect x="138" y="118" width="9" height="17" fill="{TEXT}" class="cur"/>'
-    return svg(150, b, "Stack: TypeScript, Python, Swift, Next.js, Supabase, Vercel, Anthropic, OpenAI, Gemini, MCP, Whisper, Claude Code. Open LinkedIn.")
+    return svg(154, b, "Stack: TypeScript, Python, Swift, Next.js, Supabase, Vercel, Anthropic, OpenAI, Gemini, MCP, Whisper, Claude Code. Open LinkedIn.")
 
 
 def files():
@@ -102,8 +100,6 @@ def files():
 
 
 if __name__ == "__main__":
-    for theme, palette in PALETTES.items():
-        LINE, TEXT, DIM, SOFT, GREEN, OK, AMBER = palette
-        for name, content in files().items():
-            (OUT / name.replace(".svg", f"-{theme}.svg")).write_text(content)
-    print("wrote dark and light sets")
+    for name, content in files().items():
+        (OUT / name.replace(".svg", "-term.svg")).write_text(content)
+    print("wrote", len(files()), "files")
