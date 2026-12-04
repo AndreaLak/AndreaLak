@@ -24,11 +24,14 @@ text{{font-family:{FONT}}}
 </style>"""
 
 
-def svg(h, body, label, top=0):
+def svg(h, body, label, top=0, round_edge=None):
+    """round_edge: 'top' or 'bottom' rounds only that edge, so stacked images read as one terminal."""
     h += top
+    bg = f'<rect width="{W}" height="{h}" rx="12" fill="{BG}"/>' if round_edge else ""
+    square_y = h / 2 if round_edge == "top" else 0
+    bg += f'<rect y="{square_y}" width="{W}" height="{h / 2 if round_edge else h}" fill="{BG}"/>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" '
-            f'role="img" aria-label="{escape(label)}">{STYLE}'
-            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
+            f'role="img" aria-label="{escape(label)}">{STYLE}{bg}'
             f'<g transform="translate(28,{top})">{body}</g></svg>')
 
 
@@ -54,7 +57,7 @@ def header():
     b += t(0, 240, "I build AI systems that do real work: voice agents, MCP servers,", SOFT, 15, delay=1.7)
     b += t(0, 264, "LLM pipelines and local-first tools.", SOFT, 15, delay=1.7)
     b += prompt(320, "ls projects/", 2.0)
-    return svg(336, b, top=24, label="Andrea Lacchè, AI Engineer. Agents, MCP servers and local-first AI tools.")
+    return svg(336, b, top=24, round_edge="top", label="Andrea Lacchè, AI Engineer. Agents, MCP servers and local-first AI tools.")
 
 
 def row(name, desc, state, delay):
@@ -85,7 +88,7 @@ def footer():
     b += t(0, 132, f'<tspan fill="{GREEN}">$</tspan> <tspan fill="{DIM}">open</tspan> '
                    f'<tspan fill="{GREEN}" text-decoration="underline">linkedin</tspan>', delay=3.7)
     b += f'<rect x="138" y="118" width="9" height="17" fill="{TEXT}" class="cur"/>'
-    return svg(154, b, "Stack: TypeScript, Python, Swift, Next.js, Supabase, Vercel, Anthropic, OpenAI, Gemini, MCP, Whisper, Claude Code. Open LinkedIn.")
+    return svg(154, b, round_edge="bottom", label="Stack: TypeScript, Python, Swift, Next.js, Supabase, Vercel, Anthropic, OpenAI, Gemini, MCP, Whisper, Claude Code. Open LinkedIn.")
 
 
 def files():
@@ -101,5 +104,5 @@ def files():
 
 if __name__ == "__main__":
     for name, content in files().items():
-        (OUT / name.replace(".svg", "-term.svg")).write_text(content)
+        (OUT / name.replace(".svg", "-t2.svg")).write_text(content)
     print("wrote", len(files()), "files")
