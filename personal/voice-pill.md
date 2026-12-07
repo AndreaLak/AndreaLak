@@ -8,7 +8,7 @@ typing. It runs entirely on your own computer, on Mac and Windows.**
 | | |
 |---|---|
 | **Role** | Product, design and development, solo |
-| **Stack** | Swift, Python, on-device speech-to-text and punctuation models |
+| **Stack** | Swift, Python, an on-device speech-to-text model |
 | **Speed** | ~1 s for a short dictation · ~2 s for 40 s of speech |
 | **Status** | Used daily on Mac · Windows version in testing |
 
@@ -33,8 +33,8 @@ using, so the text always lands in the right place.
 
 Commas, full stops and capital letters are added for you, in any language.
 
-**Under the hood:** two AI models run on your computer: one listens and writes down what
-you say, and a second, smaller one adds the punctuation without changing your words.
+**Under the hood:** one small AI model runs on your computer: it listens, writes down what
+you say and adds the punctuation in the same step.
 
 ### 3. Simple setup
 
