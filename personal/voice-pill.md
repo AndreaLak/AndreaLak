@@ -10,7 +10,7 @@ typing. It runs entirely on your own computer, on Mac and Windows.**
 | **Role** | Product, design and development, solo |
 | **Stack** | Swift, Python, an on-device speech-to-text model |
 | **Speed** | ~1 s for a short dictation · ~2 s for 40 s of speech |
-| **Status** | Used daily on Mac · Windows version in testing |
+| **Status** | Used daily on Mac · Windows: first release (v0.1.0) |
 
 ## The problem
 
