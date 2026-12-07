@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pepitune · Andrea Lacchè</title>
+<meta name="description" content="Pepitune tags every song in a Spotify library by genre, language and mood, then builds playlists, insights and an AI assistant on top.">
+<link rel="icon" href="../pepitune-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/scenes/scenes.css">
+<style>
+  :root { --bg:#0d1117; --line:#21262d; --line2:#30363d; --text:#e6edf3; --soft:#c9d1d9; --dim:#8d96a0; --green:#7ee787; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { color: #aff5b4; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav.top { display: flex; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; font-size: 14px; border-bottom: 1px solid var(--line); }
+  header { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; padding-top: 48px; }
+  h1 { margin: 0; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .lead { font-size: 18px; line-height: 1.55; color: var(--soft); margin: 14px 0 0; max-width: 640px; }
+  .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; font-size: 12px; color: var(--dim); }
+  .cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #3fb950; color: #0d1117; border-radius: 8px; font-weight: 600; }
+  .cta:hover { background: #56d364; color: #0d1117; }
+  [role=tablist] { display: flex; flex-wrap: wrap; gap: 8px; }
+  [role=tab] { min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; cursor: pointer; background: transparent; color: var(--dim); border: 1px solid var(--line2); }
+  [role=tab]:hover { color: var(--text); }
+  [role=tab][aria-selected=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .feature { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .stage { flex: 999 1 640px; min-width: 0; position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; background: #121212; }
+  .stage > div { position: absolute; inset: 0; }
+  .stage img.diagram { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 24px; box-sizing: border-box; background: #010409; }
+  .desc { flex: 1 1 280px; }
+  .num { font-size: 13px; color: var(--green); }
+  h2 { font-size: 28px; font-weight: 700; margin: 8px 0 0; letter-spacing: -0.01em; line-height: 1.2; }
+  .what { font-size: 16px; line-height: 1.6; color: var(--soft); margin: 12px 0 0; }
+  .how { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .how-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+  .how p { font-size: 15px; line-height: 1.6; color: var(--soft); margin: 8px 0 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding-top: 56px; }
+  .stats > div { border-top: 1px solid var(--line2); padding-top: 14px; }
+  .stats b { display: block; font-size: 26px; font-weight: 600; }
+  .stats span { display: block; font-size: 12px; color: var(--dim); margin-top: 4px; }
+  footer { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 56px; padding-bottom: 48px; font-size: 14px; }
+  @media (max-width: 640px) { h1 { font-size: 40px; } header { padding-top: 32px; } }
+</style>
+</head>
+<body>
+  <nav class="top wrap mono" aria-label="Site"><a href="https://github.com/andrealacche11-crypto" style="color:var(--dim)">← cd ~/andrea</a><a href="../voice-pill/">voice-pill →</a></nav>
+  <main>
+    <header class="wrap">
+      <div style="flex:1 1 520px">
+        <div style="display:flex;align-items:center;gap:14px"><img src="../pepitune-logo.png" alt="" width="44" height="44" style="object-fit:contain"><h1>Pepitune</h1></div>
+        <p class="lead">Tags every song in a Spotify library by genre, language and mood, then builds playlists, insights and an assistant on top.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span class="pill mono">solo · 2026 · private beta</span>
+        <a class="cta" href="https://pepitune.ai">Open pepitune.ai ↗</a>
+      </div>
+    </header>
+
+    <section class="wrap" style="padding-top:36px" aria-label="Features">
+      <div role="tablist" aria-label="Features" class="mono" id="tabs"></div>
+      <div class="feature">
+        <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
+        <div class="desc">
+          <div class="num mono" id="num"></div>
+          <h2 id="title"></h2>
+          <p class="what" id="what"></p>
+          <div class="how">
+            <div class="how-label mono">How it works</div>
+            <p id="how"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats wrap mono" aria-label="Numbers">
+      <div><b>~1,000</b><span>songs tagged a minute</span></div>
+      <div><b>4 tags</b><span>on every song</span></div>
+      <div><b>19</b><span>actions Pepito can run</span></div>
+      <div><b>8+</b><span>services working together</span></div>
+    </section>
+  </main>
+  <footer class="wrap mono"><a href="https://github.com/andrealacche11-crypto" style="color:var(--dim)">$ cd ~/andrea</a><a href="../voice-pill/">next: voice-pill/ →</a></footer>
+
+<script type="module">
+import { mount } from '../assets/scenes/entry.js'
+
+const FEATURES = [
+  { id: 'overview', title: 'Your whole library, synced',
+    what: 'Connect Spotify and every song, playlist, album and artist comes in.',
+    how: 'Spotify sign-in, then a paged sync into Postgres. Each user only ever sees their own data, and per-user AI limits cap the paid APIs.' },
+  { id: 'tagging', title: 'Every song tagged',
+    what: 'Language, genre, sub-genre and mood for every track. Filter by any mix, like Italian + Pop + Energetic.',
+    how: '8+ services (lyrics, music catalogues, speech-to-text, LLMs) run in parallel batches, with fallbacks and cheap local checks before any paid model.' },
+  { id: 'pepito', title: 'Pepito, the AI assistant',
+    what: 'Ask in plain English: "make a chill playlist for a rainy Sunday".',
+    how: 'Each request becomes one of 19 structured actions, checked against a schema before it runs. Anything destructive waits for confirmation.' },
+  { id: 'playlists', title: 'Real Spotify playlists',
+    what: 'Pick filters or ask Pepito. Playlists sync back to Spotify in one click.',
+    how: 'Written through the Spotify Web API in batches, with a custom cover. Not a copy: a real playlist.' },
+  { id: 'analytics', title: 'Analytics Spotify can’t give',
+    what: 'Mood mix, languages, decades and a globe of where your artists come from.',
+    how: 'None of this exists in Spotify’s data: it is computed from the tags and added up per user in Postgres.' },
+  { id: 'architecture', title: 'How it fits together', diagram: '../assets/pepitune-architecture-dark.svg',
+    what: 'One Next.js app on Vercel, Supabase for data and auth, and a detection pipeline that calls each service only when it needs to.',
+    how: 'Language: cheap local checks first, an LLM only when unsure. Genre: music catalogues, accepted only on a verified match. Mood: an LLM classifier guided by examples for each of the 8 moods.' },
+]
+
+const $ = (id) => document.getElementById(id)
+const tabs = FEATURES.map((f, i) => {
+  const b = document.createElement('button')
+  b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab-' + f.id; b.textContent = f.id
+  b.setAttribute('aria-controls', 'stage')
+  b.onclick = () => show(i)
+  b.onkeydown = (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (d) { const j = (i + d + FEATURES.length) % FEATURES.length; show(j); tabs[j].focus() }
+  }
+  $('tabs').append(b)
+  return b
+})
+
+let unmount = null
+function show(i) {
+  const f = FEATURES[i]
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1 })
+  $('stage').setAttribute('aria-labelledby', 'tab-' + f.id)
+  $('num').textContent = String(i + 1).padStart(2, '0')
+  $('title').textContent = f.title
+  $('what').textContent = f.what
+  $('how').textContent = f.how
+  if (unmount) { unmount(); unmount = null }
+  $('stage').replaceChildren()
+  if (f.diagram) {
+    const img = new Image(); img.className = 'diagram'; img.src = f.diagram; img.alt = 'Pepitune system architecture'
+    $('stage').append(img)
+  } else {
+    const box = document.createElement('div')
+    $('stage').append(box)
+    unmount = mount(box, f.id)
+  }
+}
+show(0)
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Pill · Andrea Lacchè</title>
+<meta name="description" content="Voice Pill is free dictation for Mac and Windows: press a shortcut, speak, and your words appear wherever you type. Everything runs on your own computer.">
+<link rel="icon" href="../assets/voicepill-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root { --bg:#0d1117; --line:#21262d; --line2:#30363d; --text:#e6edf3; --soft:#c9d1d9; --dim:#8d96a0; --green:#7ee787; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { color: #aff5b4; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  button { font: inherit; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav.top { display: flex; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; font-size: 14px; border-bottom: 1px solid var(--line); }
+  header { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; padding-top: 48px; }
+  h1 { margin: 0; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .lead { font-size: 18px; line-height: 1.55; color: var(--soft); margin: 14px 0 0; max-width: 640px; }
+  .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; font-size: 12px; color: var(--dim); }
+  .cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #3fb950; color: #0d1117; border-radius: 8px; font-weight: 600; }
+  .cta:hover { background: #56d364; color: #0d1117; }
+  [role=tablist] { display: flex; flex-wrap: wrap; gap: 8px; }
+  [role=tab] { min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; cursor: pointer; background: transparent; color: var(--dim); border: 1px solid var(--line2); }
+  [role=tab]:hover { color: var(--text); }
+  [role=tab][aria-selected=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .feature { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .stage { flex: 999 1 640px; min-width: 0; position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; background: #121212; }
+  .stage img.diagram { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 24px; box-sizing: border-box; background: #010409; }
+  .desc { flex: 1 1 280px; }
+  .num { font-size: 13px; color: var(--green); }
+  h2 { font-size: 28px; font-weight: 700; margin: 8px 0 0; letter-spacing: -0.01em; line-height: 1.2; }
+  .what { font-size: 16px; line-height: 1.6; color: var(--soft); margin: 12px 0 0; }
+  .how { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .how-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+  .how p { font-size: 15px; line-height: 1.6; color: var(--soft); margin: 8px 0 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding-top: 56px; }
+  .stats > div { border-top: 1px solid var(--line2); padding-top: 14px; }
+  .stats b { display: block; font-size: 26px; font-weight: 600; }
+  .stats span { display: block; font-size: 12px; color: var(--dim); margin-top: 4px; }
+  footer { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 56px; padding-bottom: 48px; font-size: 14px; }
+  @media (max-width: 640px) { h1 { font-size: 40px; } header { padding-top: 32px; } }
+/* stage scenes, from the design canvas */
+
+
+.vp-pill{display:flex;align-items:center;gap:14px;height:54px;padding:0 22px;border-radius:27px;background:#161616;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);color:#b8a05a;font-size:19px;font-weight:600;font-family:-apple-system,Inter,sans-serif}
+.vp-dot{width:16px;height:16px;border-radius:8px;background:#b8a05a;box-shadow:0 0 0 5px rgba(184,160,90,.18)}
+.vp-bars{display:flex;gap:4px;align-items:center;height:22px;margin-left:auto}
+.vp-bars i{display:block;width:4px;border-radius:2px;background:#b8a05a;height:8px}
+.win{position:absolute;left:6%;right:6%;top:7%;bottom:24%;border-radius:12px;background:#1e1e1e;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;font-family:-apple-system,Inter,sans-serif}
+.win-bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#2a2a2a;border-bottom:1px solid #333}
+.win-bar span{width:11px;height:11px;border-radius:6px}
+.field{padding:10px 22px;border-bottom:1px solid #2e2e2e;color:#8d8d8d;font-size:14px}
+.field b{color:#e6e6e6;font-weight:500}
+.body{position:relative;padding:20px 22px;font-size:20px;line-height:1.5;color:#e6e6e6}
+.caret{display:inline-block;width:2px;height:22px;background:#4c8bf5;vertical-align:-4px}
+.keys{position:absolute;right:5%;top:4.5%;display:flex;gap:6px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#c9d1d9}
+.keys span{padding:6px 10px;border-radius:6px;background:#21262d;border:1px solid #30363d;border-bottom-width:3px}
+.pillpos{position:absolute;left:50%;top:40px;z-index:5;transform:translateX(-50%)}
+
+@keyframes bar{from{height:6px}to{height:22px}}
+.a-keys{animation:aKeys 10s infinite}
+@keyframes aKeys{0%,8%{opacity:0;transform:translateY(6px)}11%,58%{opacity:1;transform:none}62%,100%{opacity:0}}
+.a-pill{animation:aPill 10s infinite}
+@keyframes aPill{0%,11%{opacity:0;transform:translateX(-50%) translateY(-20px) scale(.96)}15%,60%{opacity:1;transform:translateX(-50%)}64%,100%{opacity:0;transform:translateX(-50%) translateY(-10px)}}
+.a-raw{animation:aRaw 10s infinite}
+@keyframes aRaw{0%,62%{opacity:0}64%,72%{opacity:1}75%,100%{opacity:0}}
+.a-clean{animation:aClean 10s infinite}
+@keyframes aClean{0%,73%{opacity:0}76%,94%{opacity:1}98%,100%{opacity:0}}
+.a-caret{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.a-time::after{content:"0:00";animation:aTime 10s steps(1) infinite}
+@keyframes aTime{0%{content:"0:00"}25%{content:"0:01"}35%{content:"0:02"}45%{content:"0:03"}55%{content:"0:04"}}
+
+
+.gh{position:absolute;left:6%;right:6%;top:7%;bottom:24%;border-radius:12px;background:#1b1d23;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:15px;color:#d7dae0}
+.gh-bar{position:relative;display:flex;gap:7px;align-items:center;height:34px;padding:0 14px;background:#1b1d23}
+.gh-bar span{width:11px;height:11px;border-radius:6px}
+.gh-title{position:absolute;left:0;right:0;text-align:center;font-size:12px;color:#7d828c;font-family:-apple-system,Inter,sans-serif}
+.gh-body{padding:8px 22px;line-height:1.6}
+.cc-box{position:relative;margin-top:14px;border:1px solid #4b4f58;border-radius:8px;padding:12px 14px 12px 30px;min-height:52px}
+.cc-box .gt{position:absolute;left:12px;top:12px;color:#7d828c}
+.chat{position:absolute;left:14%;right:14%;top:7%;bottom:24%;border-radius:14px;background:#1c1c1e;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;font-family:-apple-system,Inter,sans-serif}
+.bub{display:inline-block;max-width:70%;padding:9px 14px;border-radius:18px;font-size:16px;line-height:1.4;text-align:left}
+.add{color:#7ee787;font-weight:700}
+.flow{position:absolute;left:5%;right:5%;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.node{flex:1;min-width:0;padding:14px 10px;border-radius:12px;background:#11151c;border:1px solid #30363d;text-align:center}
+.node b{display:block;font-size:15px;color:#e6edf3;font-family:Inter,sans-serif}
+.node span{display:block;margin-top:4px;font-size:11px;color:#8d96a0;font-family:'JetBrains Mono',monospace}
+.arr{flex:0 0 26px;height:2px;background:#30363d;position:relative;overflow:hidden}
+.arr i{position:absolute;top:0;left:-30%;width:30%;height:2px;background:#b8a05a;animation:flowdot 1.6s linear infinite}
+@keyframes flowdot{to{left:100%}}
+
+/* Ghostty default look: #282c34, JetBrains Mono, transparent title bar */
+.gt{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:0;background:#282c34;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.45;color:#fff}
+.gt-bar{position:relative;height:30px;display:flex;gap:8px;align-items:center;padding:0 12px}
+.gt-bar span{width:12px;height:12px;border-radius:6px}
+.gt-title{position:absolute;left:0;right:0;text-align:center;font-size:12.5px;color:#abb2bf;font-family:-apple-system,Inter,sans-serif;font-weight:600}
+.gt-body{position:absolute;top:30px;left:0;right:0;bottom:0;padding:6px 14px 10px;display:flex;flex-direction:column}
+.cc-head{display:flex;gap:14px;align-items:center}
+.cc-mascot{color:#d77757;white-space:pre;line-height:1.15}
+.dim{color:#8b919c}
+.cc-rule{border-top:1px solid #5c6370;margin:0 -14px}
+.cc-in{position:relative;padding:5px 0;min-height:42px}
+.o-ph{animation:oPh 10s forwards}
+@keyframes oPh{0%,62%{opacity:1}63%,100%{opacity:0}}
+.o-caret{animation:oCaret 10s forwards}
+@keyframes oCaret{0%,62%{opacity:1}63%,100%{opacity:0}}
+.o-keys{animation:aKeys 10s forwards}
+.o-pill{animation:aPill 10s forwards}
+.o-raw{animation:aRaw 10s forwards}
+.o-clean{animation:oClean 10s forwards}
+@keyframes oClean{0%,73%{opacity:0}76%,100%{opacity:1}}
+.o-time::after{content:"0:00";animation:aTime 10s steps(1) forwards}
+.replay{position:absolute;right:14px;bottom:12px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:8px;background:rgba(13,17,23,.75);border:1px solid #30363d;color:#c9d1d9;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer}
+.replay:hover{color:#fff;border-color:#8d96a0}
+/* any app: four small windows filled one after another */
+.apps{position:absolute;inset:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px}
+.app{position:relative;border-radius:10px;background:#1c1f26;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;font-family:-apple-system,Inter,sans-serif}
+.app-bar{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;background:#262a33;font-size:12px;font-weight:600;color:#c9d1d9}
+.app-ic{width:16px;height:16px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#0d1117}
+.app-body{padding:12px 14px;font-size:14px;line-height:1.45;color:#e6edf3}
+.app-hl{position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 2px #b8a05a;opacity:0;animation:appHl 3s both}
+@keyframes appHl{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}
+.app-txt{opacity:0;animation:appTxt 3s both}
+@keyframes appTxt{0%,62%{opacity:0}72%,100%{opacity:1}}
+.app-pill{animation:appPill 12.4s both}
+@keyframes appPill{0%{opacity:0;transform:translateX(-50%) translateY(-14px)}4%,94%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+
+.pillpos .vp-pill,.app-pill-sm .vp-pill{height:34px;padding:0 14px;gap:10px;font-size:13px;border-radius:17px;min-width:200px;box-sizing:border-box}
+.pillpos .vp-dot,.app-pill-sm .vp-dot{width:10px;height:10px;box-shadow:0 0 0 3px rgba(184,160,90,.18)}
+.pillpos .vp-bars,.app-pill-sm .vp-bars{height:14px;gap:3px}
+.pillpos .vp-bars i,.app-pill-sm .vp-bars i{width:3px;max-height:14px}
+.app-pill-sm{position:absolute;left:50%;top:36px;z-index:5;transform:translateX(-50%);opacity:0;animation:appPillSlot 3s both}
+.app-pill-sm .vp-pill{min-width:170px;height:30px;font-size:12px}
+@keyframes appPillSlot{0%{opacity:0;transform:translateX(-50%) translateY(-6px)}6%,58%{opacity:1;transform:translateX(-50%)}64%,100%{opacity:0;transform:translateX(-50%) translateY(-4px)}}
+.keys{right:12px!important;top:5px!important;font-size:11px!important}
+.keys span{padding:1px 7px!important;border-bottom-width:2px!important}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.app-txt,.o-clean{opacity:1!important}.o-raw,.o-ph,.o-pill,.o-keys,.app-pill-sm,.app-hl{opacity:0!important}}
+
+.stage{background:radial-gradient(120% 90% at 20% 0%,#2b2440 0%,#141821 55%,#0b0e14 100%)}
+</style>
+</head>
+<body>
+  <nav class="top wrap mono" aria-label="Site"><a href="../pepitune/" style="color:var(--dim)">← pepitune</a><a href="https://github.com/andrealacche11-crypto">cd ~/andrea →</a></nav>
+  <main>
+    <header class="wrap">
+      <div style="flex:1 1 520px">
+        <div style="display:flex;align-items:center;gap:14px"><img src="../assets/voicepill-icon.png" alt="" width="52" height="52" style="margin:-4px"><h1>Voice Pill</h1></div>
+        <p class="lead">Free dictation for Mac and Windows. Press a shortcut, speak, and your words appear wherever you type. Everything runs on your own computer.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="pill mono">solo · 2026 · used daily</span></div>
+    </header>
+
+    <section class="wrap" style="padding-top:36px" aria-label="Features">
+      <div role="tablist" aria-label="Features" class="mono" id="tabs"></div>
+      <div class="feature">
+        <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
+        <div class="desc">
+          <div class="num mono" id="num"></div>
+          <h2 id="title"></h2>
+          <p class="what" id="what"></p>
+          <div class="how">
+            <div class="how-label mono">How it works</div>
+            <p id="how"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats wrap mono" aria-label="Numbers">
+      <div><b>~1 s</b><span>from shortcut to text</span></div>
+      <div><b>100%</b><span>on your computer, offline</span></div>
+      <div><b>Mac · Windows</b><span>same app, same setup</span></div>
+    </section>
+  </main>
+  <footer class="wrap mono"><a href="../pepitune/" style="color:var(--dim)">← pepitune/</a><a href="https://github.com/andrealacche11-crypto">$ cd ~/andrea</a></footer>
+
+<script>
+const FEATURES = [
+ {
+  "id": "overview",
+  "label": "overview",
+  "title": "Speak, it types",
+  "what": "Press your shortcut, talk, press it again. Here: a prompt for Claude Code, dictated straight into the terminal.",
+  "how": "A small floating pill records while you talk. One small model writes down what you said, a second adds the punctuation, and the text is pasted where your cursor is.",
+  "html": "<div class=\"gt\"><div class=\"gt-bar\"><span style=\"background:#ff5f57\"></span><span style=\"background:#febc2e\"></span><span style=\"background:#28c840\"></span><div class=\"gt-title\">claude</div></div>\n<div class=\"gt-body\">\n<div class=\"cc-head\"><div class=\"cc-mascot\"> ▐▛███▜▌\n▝▜█████▛▘\n  ▘▘ ▝▝</div><div><div><b>Claude Code</b> <span class=\"dim\">v2.1.337</span></div><div class=\"dim\">Opus 5.5 · Claude Pro</div><div class=\"dim\">~/voice-pill</div></div></div>\n<div class=\"dim\" style=\"text-align:right;margin:auto 0 2px\">◐ medium · /effort</div>\n<div class=\"cc-rule\"></div>\n<div class=\"cc-in\"><span style=\"position:absolute;left:0;top:5px\">❯</span>\n<span class=\"o-ph dim\" style=\"position:absolute;left:22px;top:5px\"><span class=\"o-caret\"><span class=\"caret\" style=\"height:17px;width:8px;background:#fff;vertical-align:-3px;margin-right:4px\"></span></span>Try \"edit &lt;filepath&gt; to…\"</span>\n<span class=\"o-raw\" style=\"position:absolute;left:22px;right:0;top:5px;color:#abb2bf\">hey claude add a shortcut to pause recording then update the readme and run the tests</span>\n<span class=\"o-clean\" style=\"position:absolute;left:22px;right:0;top:5px\">Hey Claude, add a shortcut to pause recording, then update the README and run the tests.</span>\n<span style=\"visibility:hidden;display:block;padding-left:22px\">Hey Claude, add a shortcut to pause recording, then update the README and run the tests.</span></div>\n<div class=\"cc-rule\"></div>\n<div class=\"dim\" style=\"padding-top:4px\">  <span style=\"color:#c792ea\">⏵⏵ auto mode on</span> (shift+tab to cycle)</div>\n</div></div><div class=\"keys o-keys\"><span>Right ⌥</span><span>Right ⌘</span></div><div class=\"pillpos o-pill\"><div class=\"vp-pill\"><span class=\"vp-dot\"></span>Recording<span class=\"vp-bars\"><i style=\"animation:bar .5s ease-in-out 0s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.12s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.24s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.08s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.2s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.3s infinite alternate\"></i></span><span class=\"o-time\" style=\"font-variant-numeric:tabular-nums\"></span></div></div>",
+  "replay": true
+ },
+ {
+  "id": "anyapp",
+  "label": "any app",
+  "title": "Works in any app",
+  "what": "Notes, a browser, an email, a chat, even a full-screen app: the text lands wherever your cursor is.",
+  "how": "The pill never takes focus from the app you are in, so the paste always goes to the right place.",
+  "html": "<div class=\"apps\"><div class=\"app\" style=\"background:#1e1e1e\"><div class=\"app-bar\" style=\"background:#2a2a2a\"><span style=\"display:inline-flex;gap:5px;margin-right:8px\"><i style=\"width:9px;height:9px;border-radius:5px;background:#ff5f57\"></i><i style=\"width:9px;height:9px;border-radius:5px;background:#febc2e\"></i><i style=\"width:9px;height:9px;border-radius:5px;background:#28c840\"></i></span><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\"><rect width=\"16\" height=\"16\" rx=\"3.5\" fill=\"#fff\"/><path d=\"M0 3.5A3.5 3.5 0 0 1 3.5 0h9A3.5 3.5 0 0 1 16 3.5V5H0z\" fill=\"#f7c843\"/><path d=\"M3 8h10M3 10.5h10M3 13h7\" stroke=\"#d6d6d6\" stroke-width=\".8\"/></svg><span style=\"margin-left:6px\">Notes</span></div>\n<div style=\"display:flex;height:calc(100% - 30px)\"><div style=\"width:34%;background:#252525;border-right:1px solid #333;padding:8px;font-size:11px;color:#8d8d8d\"><div style=\"padding:6px 8px;border-radius:6px;background:#f7c84333;color:#f7c843;font-weight:600\">To do</div><div style=\"padding:6px 8px\">Groceries</div><div style=\"padding:6px 8px\">Ideas</div></div>\n<div class=\"app-body\" style=\"flex:1\"><div style=\"font-weight:700;font-size:16px;margin-bottom:4px\">To do</div><div class=\"app-txt\" style=\"animation-delay:0.4s\">Buy milk, call the bank, and book the dentist for Thursday.</div></div></div><div class=\"app-pill-sm\" style=\"animation-delay:0.4s\"><div class=\"vp-pill\"><span class=\"vp-dot\"></span>Recording<span class=\"vp-bars\"><i style=\"animation:bar .5s ease-in-out 0s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.12s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.24s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.08s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.2s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.3s infinite alternate\"></i></span></div></div><div class=\"app-hl\" style=\"animation-delay:0.4s\"></div></div><div class=\"app\" style=\"background:#202124\"><div style=\"display:flex;align-items:flex-end;height:30px;padding:0 8px;background:#202124\"><span style=\"display:inline-flex;gap:5px;margin-right:8px;align-self:center\"><i style=\"width:9px;height:9px;border-radius:5px;background:#ff5f57\"></i><i style=\"width:9px;height:9px;border-radius:5px;background:#febc2e\"></i><i style=\"width:9px;height:9px;border-radius:5px;background:#28c840\"></i></span><span style=\"display:inline-flex;align-items:center;gap:7px;height:25px;width:46%;padding:0 10px;border-radius:9px 9px 0 0;background:#35363a;color:#e8eaed;font-size:11px\"><svg viewBox=\"0 0 48 48\" width=\"14\" height=\"14\"><circle cx=\"24\" cy=\"24\" r=\"22\" fill=\"#fff\"/><path d=\"M24 24 43 13A22 22 0 0 0 5 13z\" fill=\"#ea4335\"/><path d=\"M24 24 5 13a22 22 0 0 0 19 33z\" fill=\"#34a853\"/><path d=\"M24 24 24 46A22 22 0 0 0 43 13z\" fill=\"#fbbc04\"/><circle cx=\"24\" cy=\"24\" r=\"10\" fill=\"#fff\"/><circle cx=\"24\" cy=\"24\" r=\"7.6\" fill=\"#1a73e8\"/></svg>New Tab<span style=\"margin-left:auto;color:#9aa0a6\">×</span></span><span style=\"margin:0 0 5px 8px;color:#9aa0a6;font-size:15px;line-height:1\">+</span></div>\n<div style=\"display:flex;align-items:center;gap:9px;height:32px;padding:0 10px;background:#35363a;color:#9aa0a6;font-size:13px\"><span>←</span><span>→</span><span>↻</span><div style=\"flex:1;height:22px;border-radius:11px;background:#202124;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:11px;color:#9aa0a6\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\"><circle cx=\"10\" cy=\"10\" r=\"6\" stroke=\"#9aa0a6\" stroke-width=\"2\" fill=\"none\"/><path d=\"m15 15 5 5\" stroke=\"#9aa0a6\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>Search Google or type a URL<span style=\"margin-left:auto\">☆</span></div><span style=\"width:16px;height:16px;border-radius:8px;background:#8ab4f8\"></span><span>⋮</span></div>\n<div style=\"display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(100% - 62px);padding-bottom:16px;box-sizing:border-box\">\n<div style=\"font-family:'Product Sans',Inter,Arial,sans-serif;font-size:26px;font-weight:500;letter-spacing:-0.5px;color:#fff;line-height:1\">Google</div>\n<div style=\"margin-top:16px;width:74%;height:30px;border-radius:15px;background:#303134;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12px;color:#e8eaed;box-sizing:border-box\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\"><circle cx=\"10\" cy=\"10\" r=\"6\" stroke=\"#9aa0a6\" stroke-width=\"2\" fill=\"none\"/><path d=\"m15 15 5 5\" stroke=\"#9aa0a6\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span class=\"app-txt\" style=\"animation-delay:3.4s\">Best pizza near me, open now</span><span style=\"margin-left:auto\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\" fill=\"#8ab4f8\"/><path d=\"M6 11a6 6 0 0 0 12 0M12 17v4\" stroke=\"#8ab4f8\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></svg></span></div></div><div class=\"app-pill-sm\" style=\"animation-delay:3.4s\"><div class=\"vp-pill\"><span class=\"vp-dot\"></span>Recording<span class=\"vp-bars\"><i style=\"animation:bar .5s ease-in-out 0s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.12s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.24s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.08s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.2s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.3s infinite alternate\"></i></span></div></div><div class=\"app-hl\" style=\"animation-delay:3.4s\"></div></div><div class=\"app\" style=\"background:#1e1e1e\"><div class=\"app-bar\" style=\"background:#2a2a2a\"><span style=\"display:inline-flex;gap:5px;margin-right:8px\"><i style=\"width:9px;height:9px;border-radius:5px;background:#ff5f57\"></i><i style=\"width:9px;height:9px;border-radius:5px;background:#febc2e\"></i><i style=\"width:9px;height:9px;border-radius:5px;background:#28c840\"></i></span><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\"><defs><linearGradient id=\"mg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3fb4ff\"/><stop offset=\"1\" stop-color=\"#1673f5\"/></linearGradient></defs><rect width=\"16\" height=\"16\" rx=\"3.5\" fill=\"url(#mg)\"/><rect x=\"3\" y=\"4.5\" width=\"10\" height=\"7\" rx=\"1\" fill=\"#fff\"/><path d=\"m3.4 5 4.6 3.6L12.6 5\" stroke=\"#1673f5\" stroke-width=\".9\" fill=\"none\"/></svg><span style=\"margin-left:6px\">New Message</span><span style=\"margin-left:auto;font-size:14px;color:#8d8d8d\">➤</span></div>\n<div style=\"padding:0 14px;font-size:12px;color:#8d8d8d\"><div style=\"padding:6px 0;border-bottom:1px solid #333\">To: <span style=\"display:inline-block;padding:1px 7px;border-radius:9px;background:#0b84ff33;color:#6cb6ff\">Sara</span></div><div style=\"padding:6px 0;border-bottom:1px solid #333\">Subject: <span style=\"color:#e6e6e6\">Friday</span></div></div>\n<div class=\"app-body\" style=\"font-size:13px\"><div class=\"app-txt\" style=\"animation-delay:6.4s\">Hi Sara, can we move Friday’s call to 3 PM? Thanks!</div></div><div class=\"app-pill-sm\" style=\"animation-delay:6.4s\"><div class=\"vp-pill\"><span class=\"vp-dot\"></span>Recording<span class=\"vp-bars\"><i style=\"animation:bar .5s ease-in-out 0s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.12s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.24s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.08s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.2s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.3s infinite alternate\"></i></span></div></div><div class=\"app-hl\" style=\"animation-delay:6.4s\"></div></div><div class=\"app\" style=\"background:#1e1e1e\"><div class=\"app-bar\" style=\"background:#2a2a2a\"><span style=\"display:inline-flex;gap:5px;margin-right:8px\"><i style=\"width:9px;height:9px;border-radius:5px;background:#ff5f57\"></i><i style=\"width:9px;height:9px;border-radius:5px;background:#febc2e\"></i><i style=\"width:9px;height:9px;border-radius:5px;background:#28c840\"></i></span><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\"><rect width=\"16\" height=\"16\" rx=\"3.5\" fill=\"#34c759\"/><path d=\"M8 3.5c-3 0-5.2 1.8-5.2 4.1 0 1.3.7 2.4 1.8 3.2-.1.7-.5 1.4-1 1.8 1 0 2-.4 2.6-1 .6.2 1.2.2 1.8.2 3 0 5.2-1.8 5.2-4.2S11 3.5 8 3.5z\" fill=\"#fff\"/></svg><span style=\"margin-left:6px\">Messages</span><span style=\"margin-left:auto;font-weight:500;color:#8d8d8d\">To: Marco</span></div>\n<div class=\"app-body\" style=\"display:flex;flex-direction:column;gap:8px;font-size:13px\"><div><span style=\"display:inline-block;padding:7px 12px;border-radius:16px;background:#3a3a3c;color:#fff\">Where are you?</span></div>\n<div style=\"text-align:right\"><span class=\"app-txt\" style=\"animation-delay:9.4s\" ><span style=\"display:inline-block;padding:7px 12px;border-radius:16px;background:#0b84ff;color:#fff;text-align:left\">Running 5 minutes late, start without me!</span></span></div></div><div class=\"app-pill-sm\" style=\"animation-delay:9.4s\"><div class=\"vp-pill\"><span class=\"vp-dot\"></span>Recording<span class=\"vp-bars\"><i style=\"animation:bar .5s ease-in-out 0s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.12s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.24s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.08s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.2s infinite alternate\"></i><i style=\"animation:bar .5s ease-in-out 0.3s infinite alternate\"></i></span></div></div><div class=\"app-hl\" style=\"animation-delay:9.4s\"></div></div></div>",
+  "replay": true
+ },
+ {
+  "id": "clean",
+  "label": "clean text",
+  "title": "Clean text, any language",
+  "what": "Commas, full stops, question marks and capitals are added for you. Your words stay exactly as you said them.",
+  "how": "One model turns your speech into words; a second small one, also on your computer, only adds the punctuation (in green).",
+  "html": "<div style=\"position:absolute;inset:6%;display:flex;flex-direction:column;justify-content:center;gap:14px;font-family:Inter,sans-serif\"><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\"><div style=\"padding:14px 16px;border-radius:10px;background:#11151c;border:1px solid #30363d;color:#8d96a0;font-size:15px;line-height:1.5\"><div style=\"font-family:'JetBrains Mono',monospace;font-size:11px;color:#6e7681;margin-bottom:4px\">HEARD · EN</div>so i think we should ship it on monday what do you think</div><div style=\"padding:14px 16px;border-radius:10px;background:#11151c;border:1px solid #30363d;color:#e6edf3;font-size:15px;line-height:1.5\"><div style=\"font-family:'JetBrains Mono',monospace;font-size:11px;color:#7ee787;margin-bottom:4px\">+ PUNCTUATION</div><span class='add'>S</span>o<span class='add'>,</span> <span class='add'>I</span> think we should ship it on <span class='add'>M</span>onday<span class='add'>.</span> <span class='add'>W</span>hat do you think<span class='add'>?</span></div></div><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\"><div style=\"padding:14px 16px;border-radius:10px;background:#11151c;border:1px solid #30363d;color:#8d96a0;font-size:15px;line-height:1.5\"><div style=\"font-family:'JetBrains Mono',monospace;font-size:11px;color:#6e7681;margin-bottom:4px\">HEARD · IT</div>ciao marco ci vediamo domani alle 5 al solito bar</div><div style=\"padding:14px 16px;border-radius:10px;background:#11151c;border:1px solid #30363d;color:#e6edf3;font-size:15px;line-height:1.5\"><div style=\"font-family:'JetBrains Mono',monospace;font-size:11px;color:#7ee787;margin-bottom:4px\">+ PUNCTUATION</div><span class='add'>C</span>iao <span class='add'>M</span>arco<span class='add'>,</span> ci vediamo domani alle 5 al solito bar<span class='add'>.</span></div></div><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\"><div style=\"padding:14px 16px;border-radius:10px;background:#11151c;border:1px solid #30363d;color:#8d96a0;font-size:15px;line-height:1.5\"><div style=\"font-family:'JetBrains Mono',monospace;font-size:11px;color:#6e7681;margin-bottom:4px\">HEARD · ES</div>no puedo hoy podemos hablar el viernes</div><div style=\"padding:14px 16px;border-radius:10px;background:#11151c;border:1px solid #30363d;color:#e6edf3;font-size:15px;line-height:1.5\"><div style=\"font-family:'JetBrains Mono',monospace;font-size:11px;color:#7ee787;margin-bottom:4px\">+ PUNCTUATION</div><span class='add'>N</span>o puedo hoy<span class='add'>.</span> <span class='add'>¿P</span>odemos hablar el viernes<span class='add'>?</span></div></div></div>",
+  "replay": false
+ },
+ {
+  "id": "arch",
+  "label": "architecture",
+  "title": "How it fits together",
+  "what": "From the shortcut to the pasted text, every step runs on your own computer.",
+  "how": "A native Swift app for the pill and shortcuts, and a local engine with two small AI models. About 1 second for a short sentence.",
+  "html": "<div class=\"flow\"><div class=\"node\"><b>Shortcut</b><span>you press it</span></div><div class=\"arr\"><i></i></div><div class=\"node\"><b>Pill</b><span>records · Swift</span></div><div class=\"arr\"><i></i></div><div class=\"node\"><b>Listen</b><span>speech → words</span></div><div class=\"arr\"><i></i></div><div class=\"node\"><b>Tidy</b><span>adds punctuation</span></div><div class=\"arr\"><i></i></div><div class=\"node\"><b>Paste</b><span>at your cursor</span></div></div><div style=\"position:absolute;left:0;right:0;bottom:8%;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8d96a0\">all on your computer · nothing sent to the cloud</div>",
+  "replay": false
+ }
+];
+
+const $ = (id) => document.getElementById(id)
+let current = 0
+const tabs = FEATURES.map((f, i) => {
+  const b = document.createElement('button')
+  b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab-' + f.id; b.textContent = f.label
+  b.setAttribute('aria-controls', 'stage')
+  b.onclick = () => show(i)
+  b.onkeydown = (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (d) { const j = (i + d + FEATURES.length) % FEATURES.length; show(j); tabs[j].focus() }
+  }
+  $('tabs').append(b)
+  return b
+})
+
+// Re-inserting the markup restarts its CSS animations, which is all "replay" needs.
+function show(i) {
+  current = i
+  const f = FEATURES[i]
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1 })
+  $('stage').setAttribute('aria-labelledby', 'tab-' + f.id)
+  $('num').textContent = String(i + 1).padStart(2, '0')
+  $('title').textContent = f.title
+  $('what').textContent = f.what
+  $('how').textContent = f.how
+  $('stage').innerHTML = f.html + (f.replay ? '<button class="replay" type="button">↻ replay</button>' : '')
+  const r = $('stage').querySelector('.replay')
+  if (r) r.onclick = () => show(current)
+}
+show(0)
+</script>
+</body>
+</html>
